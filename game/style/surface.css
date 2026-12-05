@@ -1,0 +1,165 @@
+/* VESPER REACH — the surface panels: the hazard clock, the cargo readout and the
+   trade desk at Orison Waystation. */
+
+/* ---- surface panel ------------------------------------------------------ */
+
+.surface-panel {
+  position: absolute;
+  left: 24px;
+  top: 96px;
+  width: 268px;
+  padding: 12px 14px 13px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(223, 233, 255, 0.10), 0 8px 26px rgba(0, 0, 0, 0.45);
+  display: none;
+}
+
+.surface-panel.show { display: block; }
+
+/* The surface panel takes the ship panel's place on the left. */
+#ship-panel.away {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.surface-head {
+  font-size: 13px;
+  letter-spacing: 2.4px;
+  color: var(--starlight);
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(43, 74, 102, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.surface-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+
+.surface-label {
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
+}
+
+.surface-value {
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-value.hazard { color: var(--amber); }
+.surface-value.hazard.critical { color: var(--alert); }
+
+.fill-hazard {
+  background: linear-gradient(90deg, #b56f22, var(--amber));
+  box-shadow: 0 0 10px rgba(255, 179, 71, 0.45);
+}
+
+.fill-hazard.critical {
+  background: linear-gradient(90deg, #a03333, var(--alert));
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.45);
+}
+
+.surface-note {
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(43, 74, 102, 0.75);
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  color: var(--crystal);
+  line-height: 1.35;
+}
+
+.surface-note.warn { color: var(--amber); }
+
+/* ---- trade panel -------------------------------------------------------- */
+
+.trade-panel {
+  position: absolute;
+  left: 24px;
+  top: 330px;
+  width: 268px;
+  padding: 12px 14px 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(223, 233, 255, 0.10), 0 8px 26px rgba(0, 0, 0, 0.45);
+  display: none;
+}
+
+.trade-panel.show { display: block; }
+
+.trade-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  color: var(--muted);
+  padding: 4px 0;
+}
+
+.trade-row span:last-child {
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-note {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(43, 74, 102, 0.75);
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  color: var(--muted);
+}
+
+/* ---- score panel -------------------------------------------------------- */
+
+.score-panel {
+  position: absolute;
+  left: 50%;
+  top: 108px;
+  transform: translateX(-50%);
+  min-width: 340px;
+  padding: 18px 30px 16px;
+  text-align: center;
+  background: rgba(10, 18, 32, 0.82);
+  border: 1px solid var(--planet-rim);
+  border-radius: 10px;
+  box-shadow: 0 0 40px rgba(95, 240, 255, 0.22);
+  display: none;
+}
+
+.score-panel.show { display: block; }
+
+.score-label {
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--crystal);
+}
+
+.score-value {
+  margin-top: 6px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--starlight);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-note {
+  margin-top: 7px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}

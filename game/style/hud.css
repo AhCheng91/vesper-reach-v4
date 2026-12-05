@@ -1,0 +1,195 @@
+/* VESPER REACH — the instrument panel: the stage, the panels, the gauges and the log. */
+
+:root {
+  --space-deep: #05070f;
+  --nebula-violet: #2a1b4d;
+  --nebula-teal: #0d3b45;
+  --starlight: #dfe9ff;
+  --planet-ochre: #c8843c;
+  --planet-rim: #5ff0ff;
+  --ice: #9fd8ff;
+  --crystal: #58ffd0;
+  --amber: #ffb347;
+  --alert: #ff6b6b;
+  --panel: #0a1220cc;
+  --panel-edge: #2b4a66;
+  --ink: #e8f2ff;
+  --muted: #7f93ad;
+
+  --stage-w: 1280px;
+  --stage-h: 720px;
+  --label-size: 13px;
+  --body-size: 15px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #03050b;
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  display: block;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: var(--body-size);
+}
+
+/* ---- panels ------------------------------------------------------------ */
+
+.panel {
+  position: absolute;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(223, 233, 255, 0.10), 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: var(--planet-rim);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.panel::before { left: -1px; top: -1px; border-left: 2px solid; border-top: 2px solid; border-top-left-radius: 10px; }
+.panel::after { right: -1px; bottom: -1px; border-right: 2px solid; border-bottom: 2px solid; border-bottom-right-radius: 10px; }
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--label-size);
+  letter-spacing: 3px;
+  color: var(--starlight);
+  padding: 11px 14px 9px;
+  border-bottom: 1px solid rgba(43, 74, 102, 0.75);
+}
+
+.panel-count {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+/* ---- brand ------------------------------------------------------------- */
+
+#brand {
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  width: 300px;
+}
+
+.brand-name {
+  font-size: 18px;
+  letter-spacing: 6px;
+  color: var(--starlight);
+  text-shadow: 0 0 14px rgba(95, 240, 255, 0.28);
+}
+
+.brand-sub {
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.brand-rule {
+  margin-top: 9px;
+  height: 1px;
+  width: 188px;
+  background: linear-gradient(90deg, var(--planet-rim), rgba(95, 240, 255, 0.05));
+  opacity: 0.75;
+}
+
+/* ---- mission ----------------------------------------------------------- */
+
+#mission {
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  width: 340px;
+  padding: 10px 16px 11px;
+  text-align: left;
+}
+
+.mission-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+}
+
+.mission-name {
+  margin-top: 3px;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--starlight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mission-name.empty { color: var(--muted); }
+
+.mission-meta {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  color: var(--amber);
+}
+
+.mission-meta.empty { color: var(--muted); }
+
+/* ---- clock ------------------------------------------------------------- */
+
+#clock {
+  position: absolute;
+  right: 24px;
+  top: 22px;
+  width: 300px;
+  text-align: right;
+}
+
+.clock-time {
+  font-family: "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--starlight);
+}
+
+.clock-status {
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.clock-status.storm { color: var(--alert); }

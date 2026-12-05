@@ -1,0 +1,116 @@
+/* ---- ship panel -------------------------------------------------------- */
+
+#ship-panel {
+  left: 24px;
+  top: 96px;
+  width: 268px;
+  padding: 0 0 14px;
+}
+
+.gauge { padding: 10px 14px 0; }
+
+.gauge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+
+.gauge-label {
+  font-size: var(--label-size);
+  letter-spacing: 2.5px;
+  color: var(--muted);
+}
+
+.gauge-value {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 7px;
+  width: 100%;
+  border-radius: 4px;
+  background: rgba(5, 7, 15, 0.85);
+  border: 1px solid rgba(43, 74, 102, 0.8);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 90ms linear;
+}
+
+.fill-fuel { background: linear-gradient(90deg, #b56f22, var(--amber)); box-shadow: 0 0 10px rgba(255, 179, 71, 0.45); }
+.fill-hull { background: linear-gradient(90deg, #a03333, var(--alert)); box-shadow: 0 0 10px rgba(255, 107, 107, 0.42); }
+.fill-hold { background: linear-gradient(90deg, #1f9d78, var(--crystal)); box-shadow: 0 0 10px rgba(88, 255, 208, 0.42); }
+.fill-scan { background: linear-gradient(90deg, #2c6f7c, var(--planet-rim)); box-shadow: 0 0 10px rgba(95, 240, 255, 0.4); }
+
+.gauge-scan { padding-top: 12px; }
+
+.credits-row {
+  margin: 14px 14px 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(43, 74, 102, 0.75);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.credits-label {
+  font-size: var(--label-size);
+  letter-spacing: 2.5px;
+  color: var(--muted);
+}
+
+.credits-value {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  color: var(--starlight);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px rgba(223, 233, 255, 0.22);
+}
+
+.shards-row {
+  margin: 12px 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shards-label {
+  font-size: var(--label-size);
+  letter-spacing: 2.5px;
+  color: var(--muted);
+}
+
+.shard-pips { display: flex; gap: 7px; }
+
+.pip {
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(95, 240, 255, 0.5);
+  border-radius: 2px;
+  background: rgba(5, 7, 15, 0.7);
+}
+
+.pip.on {
+  background: var(--crystal);
+  border-color: var(--crystal);
+  box-shadow: 0 0 12px rgba(88, 255, 208, 0.75);
+}
+
+.shard-count {
+  margin-left: auto;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}

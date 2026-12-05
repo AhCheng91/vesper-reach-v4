@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VESPER REACH — a survey of the Tessaly Deep</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style/hud.css">
+<link rel="stylesheet" href="./style/gauges.css">
+<link rel="stylesheet" href="./style/log.css">
+<link rel="stylesheet" href="./style/overlay.css">
+<link rel="stylesheet" href="./style/surface.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <div id="hud">
+
+    <div id="brand">
+      <div class="brand-name">VESPER REACH</div>
+      <div class="brand-sub">TESSALY DEEP &middot; SURVEY 07</div>
+      <div class="brand-rule"></div>
+    </div>
+
+    <div id="mission" class="panel">
+      <div class="mission-label">TARGET</div>
+      <div id="mission-name" class="mission-name">NO COURSE PLOTTED</div>
+      <div id="mission-meta" class="mission-meta">SELECT A SITE OR PRESS 1-9</div>
+    </div>
+
+    <div id="clock">
+      <div id="clock-time" class="clock-time">T+ 00:00:00</div>
+      <div id="clock-status" class="clock-status">SECTOR CLEAR</div>
+    </div>
+
+    <div id="ship-panel" class="panel">
+      <div class="panel-head">SHIP &middot; VESPER</div>
+
+      <div class="gauge">
+        <div class="gauge-top"><span class="gauge-label">FUEL</span><span id="fuel-value" class="gauge-value">100/100</span></div>
+        <div class="track"><div id="fuel-fill" class="fill fill-fuel" style="width:100%"></div></div>
+      </div>
+
+      <div class="gauge">
+        <div class="gauge-top"><span class="gauge-label">HULL</span><span id="hull-value" class="gauge-value">100/100</span></div>
+        <div class="track"><div id="hull-fill" class="fill fill-hull" style="width:100%"></div></div>
+      </div>
+
+      <div class="gauge">
+        <div class="gauge-top"><span class="gauge-label">HOLD</span><span id="hold-value" class="gauge-value">0/60</span></div>
+        <div class="track"><div id="hold-fill" class="fill fill-hold" style="width:0%"></div></div>
+      </div>
+
+      <div class="credits-row">
+        <div class="credits-label">CREDITS</div>
+        <div id="credits-value" class="credits-value">0</div>
+      </div>
+
+      <div class="shards-row">
+        <div class="shards-label">SHARDS</div>
+        <div id="shard-pips" class="shard-pips">
+          <i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i>
+        </div>
+        <div id="shard-count" class="shard-count">0/4</div>
+      </div>
+
+      <div class="gauge gauge-scan">
+        <div class="gauge-top"><span class="gauge-label">SCAN</span><span id="scan-value" class="gauge-value">READY</span></div>
+        <div class="track"><div id="scan-fill" class="fill fill-scan" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <div id="log-panel" class="panel">
+      <div class="panel-head">
+        <span>DISCOVERY LOG</span>
+        <span id="log-count" class="panel-count">00 ENTRIES</span>
+      </div>
+      <div id="log-list" class="log-list"></div>
+      <div id="latest-find" class="latest-find">
+        <div class="latest-label">LATEST FIND</div>
+        <div class="latest-text">&mdash;</div>
+      </div>
+    </div>
+
+    <div id="surface-panel" class="surface-panel">
+      <div class="surface-head">ON FOOT &middot; <span id="surface-site">—</span></div>
+      <div class="surface-row">
+        <span class="surface-label">HAZARD</span>
+        <span id="hazard-value" class="surface-value hazard">00:40</span>
+      </div>
+      <div class="track"><div id="hazard-fill" class="fill fill-hazard" style="width:100%"></div></div>
+      <div class="surface-row">
+        <span class="surface-label">CARGO</span>
+        <span id="cargo-value" class="surface-value">0 ORE</span>
+      </div>
+      <div class="surface-row">
+        <span class="surface-label">HOLD</span>
+        <span id="surface-hold" class="surface-value">0/60</span>
+      </div>
+      <div id="surface-note" class="surface-note">DRIVE OVER A CRYSTAL TO SAMPLE IT</div>
+    </div>
+
+    <div id="trade-panel" class="trade-panel">
+      <div class="surface-head">TRADE &middot; ORISON</div>
+      <div class="trade-row"><span>SELL ORE</span><span id="trade-ore">0 ORE</span></div>
+      <div class="trade-row"><span>BUY FUEL</span><span id="trade-fuel">60 CR</span></div>
+      <div class="trade-row"><span>REPAIR HULL</span><span id="trade-hull">12 CR</span></div>
+      <div class="trade-note">T &middot; SELL &middot; F &middot; FUEL &middot; R &middot; REPAIR</div>
+    </div>
+
+    <div id="score-panel" class="score-panel">
+      <div class="score-label">THE TESSALY DEEP ANSWERS</div>
+      <div class="score-value"><span id="score-value">0</span></div>
+      <div class="score-note"><span id="score-best">BEST 0</span></div>
+    </div>
+
+    <div id="hintbar">
+      <div id="hint-keys" class="hint-keys">W/S THRUST &middot; A/D TURN &middot; SPACE SCAN &middot; E LAND &middot; TAB CHART</div>
+      <div id="site-chips" class="site-chips"></div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="chart" class="chart-overlay">
+      <div class="chart-frame">
+        <div class="chart-head">TESSALY DEEP &middot; SECTOR CHART</div>
+        <canvas id="chart-canvas" width="900" height="520"></canvas>
+      </div>
+    </div>
+
+    <div id="title" class="title-screen">
+      <div class="title-inner">
+        <div class="title-word">VESPER REACH</div>
+        <div class="title-sub">a survey of the Tessaly Deep</div>
+        <div class="title-rule"></div>
+        <div class="title-blurb">
+          Nine sites. Four beacon shards. Not quite enough fuel.<br>
+          Fly the survey ship <em>Vesper</em>, scan what is near, and wake the old gate.
+        </div>
+        <div class="title-prompt">PRESS ENTER TO LAUNCH</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* ---- log panel --------------------------------------------------------- */
+
+#log-panel {
+  right: 24px;
+  top: 96px;
+  width: 292px;
+  height: 430px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-list {
+  flex: 1 1 auto;
+  overflow: hidden;
+  padding: 6px 0 0;
+  /* The entries that do not fit fade out, rather than being cut off mid-line. */
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%);
+}
+
+.log-entry {
+  padding: 7px 14px 8px 12px;
+  border-left: 2px solid transparent;
+}
+
+.log-entry.newest {
+  border-left-color: var(--planet-rim);
+  background: linear-gradient(90deg, rgba(95, 240, 255, 0.10), rgba(95, 240, 255, 0));
+}
+
+.log-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.log-time {
+  font-family: "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.log-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--planet-rim);
+}
+
+.log-tag.scan { color: var(--planet-rim); }
+.log-tag.landing { color: var(--amber); }
+.log-tag.signal { color: var(--crystal); }
+.log-tag.trade { color: var(--ice); }
+.log-tag.alert { color: var(--alert); }
+
+.log-text {
+  margin-top: 3px;
+  font-size: var(--body-size);
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.latest-find {
+  border-top: 1px solid rgba(43, 74, 102, 0.75);
+  padding: 9px 14px 11px;
+}
+
+.latest-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.latest-text {
+  margin-top: 3px;
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  color: var(--crystal);
+}

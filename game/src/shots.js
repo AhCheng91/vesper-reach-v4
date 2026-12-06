@@ -82,6 +82,8 @@ function placeSites(places) {
 
 /** The cover: the ringed ochre giant, the ship under thrust, the plotted route. */
 function stageCover(game) {
+  placeSites({ orison: [640, 430] });
+
   const ship = game.ship;
   game.screen = 'sector';
   game.known = new Set(['kepler9b', 'vesta', 'orison']);
@@ -135,7 +137,7 @@ function stageScan(game) {
     halcyon: [1120, 600],
     gate: [1080, 420],
     marrow: [140, 430],
-    cygnus: [60, 700],
+    cygnus: [380, 545],
     kepler9b: [1270, 760],
   });
 
@@ -170,6 +172,8 @@ function stageScan(game) {
     game.time += FIXED_STEP;
     guard += 1;
   }
+  // The log panel fits five lines; keep the newest entries so none is cut off.
+  game.log.length = Math.min(game.log.length, 5);
   ship.drawScale = 1.6;
   ship.heading = -0.35;
   ship.vx = 6;
@@ -221,8 +225,8 @@ function stageSurface(game) {
 function stageGate(game) {
   placeSites({
     gate: [640, 360],
-    halcyon: [180, 180],
-    solace: [180, 470],
+    halcyon: [420, 145],
+    solace: [880, 600],
     vesta: [560, 120],
     kepler9b: [1140, 150],
     orison: [1120, 560],
@@ -272,6 +276,8 @@ function stageGate(game) {
   game.time = 1188;
 
   game.log.length = 0;
+  logAt(game, 1152, 'TRADE', 'Orison Waystation: sold 52 ore for 1,340 credits.', { item: 'ORICHITE', value: '+1,340 CR' });
+  logAt(game, 1172, 'SAMPLE', 'Nacre: 12 ice cut from the shell.', { item: 'WATER ICE', value: '+12 ORE' });
   logAt(game, 1186, 'GATE', 'GATE · four shards seated — the Tessaly Deep answers.', { item: 'FOUR SHARDS', value: 'THE WAY OUT' });
 }
 

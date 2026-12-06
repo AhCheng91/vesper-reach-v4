@@ -235,7 +235,7 @@ export function drawSiteLabel(ctx, site, selected) {
   const nameWidth = ctx.measureText(name).width;
   ctx.font = '11px "Segoe UI", Arial, sans-serif';
   const holdsWidth = ctx.measureText(holds).width;
-  const pad = 7;
+  const pad = 10;
   const width = Math.max(nameWidth, holdsWidth) + pad * 2;
   const height = 34 + pad * 2;
   const below = site.kind === 'gate' ? site.radius * 2.1 + 14 : site.radius + 18;

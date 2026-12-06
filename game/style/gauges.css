@@ -81,7 +81,7 @@
   margin: 12px 14px 0;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 18px;
 }
 
 .shards-label {
@@ -90,7 +90,7 @@
   color: var(--muted);
 }
 
-.shard-pips { display: flex; gap: 7px; }
+.shard-pips { display: flex; gap: 8px; }
 
 .pip {
   width: 11px;
